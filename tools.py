@@ -1,5 +1,5 @@
 # tools.py
-from datetime import datetime
+from datetime import datetime, timezone
 from storage import (
     db_add_task,
     db_list_tasks,
@@ -10,11 +10,12 @@ from storage import (
 
 
 def get_current_time(**kwargs) -> dict:
-    """Returns the current server date and time."""
-    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S UTC")
+    """Returns the current server date, time, and day of the week."""
+    now = datetime.now(timezone.utc)
     return {
         "status": "success",
-        "current_time": now
+        "current_time": now.strftime("%Y-%m-%d %H:%M:%S UTC"),
+        "day_of_week": now.strftime("%A")
     }
 
 
