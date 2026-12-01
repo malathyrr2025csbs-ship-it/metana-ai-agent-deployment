@@ -91,7 +91,7 @@ def _retry_after_seconds(resp: requests.Response, attempt: int) -> float:
 def _post_gemini(url: str, payload: dict, headers: dict) -> requests.Response:
     last_response = None
     for attempt in range(GEMINI_MAX_RETRIES + 1):
-        last_response = requests.post(url, json=payload, headers=headers, timeout=30)
+        last_response = requests.post(url, json=payload, headers=headers, timeout=(15, 120))
         if last_response.status_code != 429 or attempt == GEMINI_MAX_RETRIES:
             return last_response
         wait = min(_retry_after_seconds(last_response, attempt), GEMINI_MAX_RETRY_WAIT)
