@@ -68,4 +68,10 @@ TOOL_SCHEMAS = [
     },
     {
         "name": "search_notes",
-        "description": "Searches the user's saved
+        "description": "Searches the user's saved notes by keyword, or returns all notes if query is empty.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "The keyword
